@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ease-zen: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-silk: cubic-bezier(0.65, 0, 0.35, 1);
+    --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "ss01", "ss02", "cv01";
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #f1c8c8;
+    color: #111;
+  }
+
+  input, textarea, select, button {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  input:focus, textarea:focus {
+    outline: none;
+  }
+
+  /* Hide scrollbars on filter rail */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  /* Subtle film grain overlay */
+  .grain-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: var(--grain);
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    z-index: 1;
+  }
+
+  /* Primary ink button */
+  .btn-ink {
+    @apply relative inline-flex items-center gap-3 px-8 py-4 rounded-full
+           bg-ink text-cream text-[11px] uppercase tracking-[0.28em] font-medium
+           overflow-hidden transition-all duration-700;
+    transition-timing-function: var(--ease-zen);
+  }
+  .btn-ink:hover {
+    @apply bg-ink2 -translate-y-[2px];
+    box-shadow: 0 20px 50px -12px rgba(17, 17, 17, 0.35);
+  }
+  .btn-ink .arrow {
+    @apply inline-block transition-transform duration-700;
+    transition-timing-function: var(--ease-zen);
+  }
+  .btn-ink:hover .arrow {
+    @apply translate-x-1;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply relative inline-flex items-center gap-3 px-8 py-4 rounded-full
+           border border-ink/20 text-ink text-[11px] uppercase tracking-[0.28em] font-medium
+           transition-all duration-700 bg-transparent;
+    transition-timing-function: var(--ease-zen);
+  }
+  .btn-ghost:hover {
+    @apply border-ink bg-ink text-cream;
+  }
+
+  /* Cream button for dark sections */
+  .btn-cream {
+    @apply relative inline-flex items-center gap-3 px-8 py-4 rounded-full
+           bg-cream text-ink text-[11px] uppercase tracking-[0.28em] font-medium
+           transition-all duration-700;
+    transition-timing-function: var(--ease-zen);
+  }
+  .btn-cream:hover {
+    @apply bg-sakura -translate-y-[2px];
+  }
+
+  /* Glassmorphism panel */
+  .glass {
+    background: rgba(250, 248, 245, 0.55);
+    backdrop-filter: blur(20px) saturate(1.2);
+    -webkit-backdrop-filter: blur(20px) saturate(1.2);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset,
+                0 20px 60px -20px rgba(17, 17, 17, 0.08);
+  }
+
+  .glass-dark {
+    background: rgba(17, 17, 17, 0.55);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Section label (small caps kicker) */
+  .kicker {
+    @apply text-[10px] uppercase tracking-[0.35em] text-ink3 font-medium;
+  }
+
+  /* Editorial display */
+  .display {
+    @apply font-display font-light leading-[0.95] tracking-[-0.02em];
+    font-variation-settings: "opsz" 144;
+  }
+
+  /* Italic serif */
+  .italic-serif {
+    @apply font-display italic font-light;
+    font-variation-settings: "opsz" 144;
+  }
+
+  /* Fine rule */
+  .rule {
+    @apply block h-px w-full bg-ink/10;
+  }
+  .rule-sakura {
+    @apply block h-px w-full bg-sakura2/60;
+  }
+
+  /* Underline input */
+  .field-input {
+    @apply w-full bg-transparent border-b border-ink/20 py-3 text-base
+           focus:border-ink transition-colors duration-500 placeholder-mist;
+  }
+
+  /* Ingredient line separator */
+  .dot-lead {
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1.5px);
+    background-size: 8px 1px;
+    background-repeat: repeat-x;
+    background-position: 0 center;
+  }
+
+  /* Magnetic hover card */
+  .lift-card {
+    @apply transition-all duration-700;
+    transition-timing-function: var(--ease-zen);
+  }
+  .lift-card:hover {
+    @apply -translate-y-1;
+    box-shadow: 0 30px 60px -20px rgba(17, 17, 17, 0.1),
+                0 10px 30px -10px rgba(241, 200, 200, 0.3);
+  }
+
+  /* Reveal mask for GSAP split-lines */
+  .reveal-line {
+    overflow: hidden;
+    display: block;
+  }
+  .reveal-line > span {
+    display: block;
+    transform: translateY(110%);
+    will-change: transform;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Preserve motion for users who want it */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Custom scrollbar for desktop */
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #faf8f5;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #e4dccf;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c9a56b;
+  }
+}
